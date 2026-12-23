@@ -1,67 +1,69 @@
-# PC-check 1.6 — диагностика GPU, VRAM, ОЗУ и проверка ПК
+# PC-check 1.6 — GPU, VRAM & RAM diagnostics and a used-PC check
 
-Один файл `PC-check.exe` для Windows 10/11 x64: стресс-тесты видеокарт NVIDIA (Pascal → Blackwell) и видеопамяти, тесты ОЗУ DDR3–DDR5 и быстрая проверка б/у ПК — батарея, SMART диска, устройства. Итоговый вердикт полной проверки: **ГОДЕН / ТОРГ / НЕ БРАТЬ**.
+One file `PC-check.exe` for Windows 10/11 x64: stress tests for NVIDIA graphics cards (Pascal → Blackwell) and video memory, DDR3–DDR5 RAM tests, and a quick used-PC screen — battery, drive SMART, devices. The full-check verdict: **GOOD / NEGOTIATE / DO NOT BUY**.
 
-![Главный экран PC-check](docs/hero.png)
+Russian version: [README.ru.md](README.ru.md)
 
-История версий: раздел [Releases](https://github.com/artem-12/pc-check/releases). Программа не выкладывается в репозиторий — поставка через оплату; в релизах только описание изменений, размер и контрольные суммы.
+![PC-check main window](docs/hero.png)
 
-## Экраны
+Version history: the [Releases](https://github.com/artem-12/pc-check/releases) section. The program is not published in this repository — delivery is through payment; releases contain only change notes, size and checksums.
 
-| Кадр | Что видно |
+## Screens
+
+| Shot | What you see |
 |---|---|
-| ![Главный экран (EN)](docs/screenshots/01-main-en.png) | ![ОЗУ: список модулей (EN)](docs/screenshots/02-ram-en.png) |
-| ![ОЗУ: список модулей (RU)](docs/screenshots/03-ram-ru.png) | ![Главный экран (RU)](docs/screenshots/04-main-ru.png) |
+| ![Main window (EN)](docs/screenshots/01-main-en.png) | ![RAM: module list (EN)](docs/screenshots/02-ram-en.png) |
+| ![RAM: module list (RU)](docs/screenshots/03-ram-ru.png) | ![Main window (RU)](docs/screenshots/04-main-ru.png) |
 
-Язык переключается кнопкой **EN/RU** в правом верхнем углу — весь интерфейс меняется мгновенно. На скриншотах окно показывает GPU-тест: список модулей памяти (слот, тип, объём, частота, ECC), настройки теста и журнал.
+The language is switched with the **EN/RU** button in the top-right corner — the whole interface changes instantly. The screenshots show the GPU tab: graphics card list, test settings and the log.
 
-## Видеокарты и видеопамять (вкладка «GPU & VRAM»)
+## Graphics cards & video memory (the "GPU & VRAM" tab)
 
-- Автоматически находит все карты NVIDIA (одну или несколько): имя, поколение, объём VRAM, версия драйвера. Поколения Pascal → Turing → Ampere → Ada → Hopper → Blackwell.
-- Быстрый тест ~10 с или стресс-тест с настраиваемой длительностью и числом циклов VRAM; несколько карт тестируются последовательно.
-- Стресс GPU: длительная FP+INT нагрузка с мониторингом температур, частот, энергопотребления, загрузки и причин троттлинга.
-- Пропускная способность VRAM (чтение/запись, ГБ/с) против встроенной эталонной базы заводских спецификаций (~48 моделей).
-- Целостность VRAM: многопроходная запись/чтение паттернов, сбойные слова группируются в области («битые банки»).
-- Физическая деградация: retired pages, счётчики ECC (исправленные/неисправленные); оценка «оставшийся ресурс» (0–100).
-- Отчёты: `gpustest_report_<дата>.txt` и `gpustest_samples.csv` (образцы мониторинга 4 раза в секунду).
+- Automatically finds all NVIDIA cards (one or several): name, generation, VRAM size, driver version. Generations Pascal → Turing → Ampere → Ada → Hopper → Blackwell.
+- A quick ~10 s test or a stress test with configurable duration and VRAM cycles; multiple cards are tested sequentially.
+- GPU stress: sustained FP+INT load with monitoring of temperatures, clocks, power draw, utilization and throttling reasons.
+- VRAM bandwidth (read/write, GB/s) against a built-in reference database of factory specifications (~48 models).
+- VRAM integrity: multi-pass pattern write/read; faulty words are grouped into regions ("bad banks").
+- Physical degradation: retired pages, ECC counters (corrected/uncorrected); "remaining lifespan" estimate (0–100).
+- Reports: `gpustest_report_<date>.txt` and `gpustest_samples.csv` (monitoring samples 4 times per second).
 
-## Системная память (вкладки «RAM (DDR4–DDR5)» и «RAM DDR3»)
+## System memory (the "RAM (DDR4–DDR5)" and "RAM DDR3" tabs)
 
-- Все модули автоматически: слот, тип, объём, частота, поддержка ECC; выбор планок галочками.
-- Производитель — из SMBIOS, при отсутствии честная эвристика по парт-номеру (G.SKILL, Kingston, Corsair, Samsung, SK hynix, Micron, Crucial, ADATA/XPG, TEAMGROUP, Patriot) с пометкой «по парт-номеру».
-- Счётчик аппаратных ошибок WHEA из системного журнала Windows.
-- Тест стабильности: настраиваемый объём и число проходов; паттерны — адресный, 0x00, 0xFF, 0x55/0xAA, случайный; «Глубокий» режим — шагающие биты. Ошибки подсчитываются, сбойные области группируются.
+- Every module automatically: slot, type, size, frequency, ECC support; pick specific DIMMs with checkboxes.
+- Manufacturer from SMBIOS; when unavailable — an honest heuristic by part number (G.SKILL, Kingston, Corsair, Samsung, SK hynix, Micron, Crucial, ADATA/XPG, TEAMGROUP, Patriot), marked "by part number".
+- WHEA hardware memory error counter from the Windows system event log.
+- Stability test: configurable allocation size and pass count; patterns — address, 0x00, 0xFF, 0x55/0xAA, random; "Deep" mode — walking bits. Errors are counted, faulty regions grouped.
 
-## Быстрая проверка б/у ПК (вкладка «PC check»)
+## Quick used-PC screen (the "PC check" tab)
 
-- **Батарея**: износ в процентах и число циклов (реестр Windows); вердикт «ок» / «торг».
-- **Диск (SMART)**: модель, объём, состояние, SMART predict failure, наработка (power-on hours) и остаточный ресурс, циклы — по счётчикам надёжности Windows (Storage WMI).
-- **Устройства**: камера, клавиатура, USB, сеть/Wi-Fi, звук, монитор, мышь — счётчики с вердиктом «ок» / «нет».
-- **«Полная проверка ПК»** — всё одной кнопкой; итог «ГОДЕН / ТОРГ / НЕ БРАТЬ» в журнале и строке статуса.
+- **Battery**: wear percentage and cycle count (from the Windows registry); "ok" / "negotiate" verdict.
+- **Drive (SMART)**: model, size, health, SMART predict failure, power-on hours and remaining life, cycle count — from Windows reliability counters (Storage WMI).
+- **Devices**: camera, keyboard, USB, network/Wi-Fi, sound, monitor, mouse — counters with "ok" / "missing" verdicts.
+- **"Full PC check"** — everything with one button; the "GOOD / NEGOTIATE / DO NOT BUY" verdict goes to the log and the status line.
 
-## Установка и требования
+## Installation and requirements
 
-1. Распакуйте архив в любую папку — установка не нужна.
-2. Запустите `PC-check.exe`: встроенный движок сам распакуется в `%TEMP%\GPUTest`.
-3. Тесты идут в фоне: живой журнал, статус и кнопка «Стоп».
+1. Unzip the archive to any folder — no installation needed.
+2. Run `PC-check.exe`: the built-in engine unpacks itself into `%TEMP%\GPUTest`.
+3. Tests run in the background: live log, status and a "Stop" button.
 
-- Windows 10/11, 64-бит; для вкладки GPU — карта NVIDIA Pascal или новее.
-- Никаких сторонних библиотек: всё встроено в один исполняемый файл.
-- В архиве: `PC-check.exe`, иконка `PC-check.ico`, описания RU и EN.
-- Проверка архива: [CHECKSUMS.txt](CHECKSUMS.txt) — SHA-256 архива и обоих файлов из него.
+- Windows 10/11, 64-bit; an NVIDIA Pascal or newer card for the GPU tab.
+- No third-party libraries: everything is built into a single executable.
+- The archive contains: `PC-check.exe`, the `PC-check.ico` icon, RU and EN descriptions.
+- Verify the archive: [CHECKSUMS.txt](CHECKSUMS.txt) — SHA-256 of the archive and of both files inside it.
 
-## Честные границы
+## Honest boundaries
 
-- «Оставшийся ресурс» GPU — оценка по тепловой истории, троттлингу и счётчикам драйвера, не гарантия.
-- Производитель планок «по парт-номеру» — эвристика, может ошибаться для нетипичных парт-номеров.
-- Вердикт «ГОДЕН / ТОРГ / НЕ БРАТЬ» — рекомендация по собранной статистике, решение за покупателем; стресс-тесты нагружают систему, слабый блок питания при этом стоит иметь в виду.
+- The GPU "remaining lifespan" is an estimate from thermal history, throttling and driver counters — not a guarantee.
+- The "by part number" manufacturer guess is a heuristic and may miss unusual part numbers.
+- The "GOOD / NEGOTIATE / DO NOT BUY" verdict is a recommendation assembled from the collected statistics — the decision is yours; stress tests load the system hard, so a weak power supply is worth keeping in mind.
 
-## Лицензия
+## License
 
-[LICENSE.md](LICENSE.md) — MIT: можно использовать, копировать и распространять; «как есть», без гарантий.
+[LICENSE.md](LICENSE.md) — MIT: use, copy and redistribute; "as is", without warranties.
 
-## Поддержка
+## Support
 
-Проблемы с запуском, тестами или отчётами — в Issues: приложите `gputest.log` и строку статуса программы, они описывают каждый шаг теста.
+Launch problems, odd test results or report questions — open an Issue: attach `gputest.log` and the program's status line; they describe every step of a test.
 
-[Купить за 500 ₽](https://dobrofile.ru/?s=3b7ee8daa)
+[Buy for 500 ₽](https://dobrofile.ru/?s=3b7ee8daa)
