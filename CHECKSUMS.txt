@@ -1,0 +1,15 @@
+Контрольные суммы поставки PC-check 1.6
+
+Архив (тот же файл, что выдаётся после оплаты):
+A06A6D5C2C9B4C0A4A5BA04A221B160A2DF6F947AB5C528313DD00A31408D717  PC-check-1.6.zip          385 734 байта (376,69 Кбайт)
+
+Файлы внутри архива:
+B4FE0DCAB2D85E5A3634C628EDF5937EF3E94BEE888F19B48E444ABAE80D6BEB  PC-check.exe              791 040 байт
+80922EB66AE45A554547BF0F6511B4D69D3FC2080F2DDA4BF11B58E8E97E499A  PC-check.ico                9 348 байт
+B9764D1406CC8D48F54F206B831A2FACB7484DC46F2EBF226F78E37A145FEF3E  Описание.txt                9 170 байт
+8D5D6AE4824F3B087C7610449FD118C4F1E6B802E667368B2C9CC190651365EB  Description_EN.txt          5 631 байт
+
+Проверка в PowerShell:
+    (Get-FileHash .\PC-check-1.6.zip -Algorithm SHA256).Hash
+
+Если сумма или размер отличаются — файл не наш, напишите в Issues.
